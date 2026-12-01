@@ -1,0 +1,1097 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eee5d8;
+    color: #514136;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, #f9f2e9, transparent 40%),
+        radial-gradient(circle at 80% 80%, #e9d9c6, transparent 40%),
+        #f2eadd;
+}
+
+/* CONTENIDO */
+
+.contenido-portada {
+    width: 100%;
+    max-width: 650px;
+    padding: 55px 35px;
+    text-align: center;
+    background: rgba(255, 252, 246, 0.72);
+    border: 1px solid #d9c9b6;
+    outline: 1px solid rgba(180, 151, 124, 0.25);
+    outline-offset: -9px;
+    box-shadow: 0 15px 45px rgba(90, 65, 43, 0.10);
+    position: relative;
+    z-index: 1;
+}
+
+/* TEXTOS */
+
+.etiqueta {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #a18770;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 400;
+    line-height: 1;
+    color: #604b3c;
+}
+
+h1 span {
+    display: block;
+    font-style: italic;
+    color: #9b6e68;
+}
+
+.separador {
+    margin: 20px auto;
+    color: #b48c7e;
+    font-size: 23px;
+}
+
+.dedicatoria {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #8b796a;
+    max-width: 340px;
+    margin: 0 auto 25px;
+}
+
+/* FOTO */
+
+.foto-portada {
+    width: 190px;
+    margin: 30px auto;
+    padding: 10px 10px 15px;
+    background: #fffdf8;
+    box-shadow: 0 7px 18px rgba(65, 45, 30, 0.15);
+    transform: rotate(-3deg);
+    transition: transform 0.4s ease;
+}
+
+.foto-portada:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.foto-portada img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.foto-portada span {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #806b5c;
+}
+
+.frase-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    margin: 25px 0;
+    color: #986e68;
+}
+
+/* BOTÓN */
+
+.boton-comenzar {
+    background: #89665d;
+    color: #fffaf4;
+    border: none;
+    padding: 15px 25px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-comenzar:hover {
+    background: #6f4e47;
+    transform: translateY(-3px);
+}
+
+.boton-comenzar span {
+    margin-left: 12px;
+}
+
+/* PIE DE PÁGINA */
+
+.pie-portada {
+    margin-top: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #a18a78;
+}
+
+/* DECORACIONES */
+
+.decoracion {
+    position: absolute;
+    color: #bd9c87;
+    opacity: 0.35;
+    font-size: 100px;
+}
+
+.decoracion-superior {
+    top: 20px;
+    left: 30px;
+}
+
+.decoracion-inferior {
+    bottom: 20px;
+    right: 30px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+    .contenido-portada {
+        padding: 45px 20px;
+    }
+
+    .etiqueta {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .foto-portada {
+        width: 170px;
+    }
+
+    .foto-portada img {
+        height: 160px;
+    }
+}
+
+
+
+/* =================================
+   CAPÍTULO 1 - UNA TAL SANDRA
+================================= */
+
+.capitulo {
+    display: none;
+    min-height: 100vh;
+    padding: 70px 20px;
+    background-color: #eee5d8;
+    justify-content: center;
+    align-items: center;
+}
+
+.capitulo.activo {
+    display: flex;
+    animation: aparecer 1s ease;
+}
+
+.hoja {
+    width: 100%;
+    max-width: 720px;
+    padding: 60px 55px;
+    background: #faf5eb;
+    border: 1px solid #dfd0bd;
+    box-shadow: 0 12px 35px rgba(75, 53, 35, 0.12);
+    text-align: center;
+    position: relative;
+}
+
+.numero-capitulo {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a68a70;
+    margin-bottom: 20px;
+}
+
+.hoja h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    color: #604b3c;
+}
+
+.hoja h2 span {
+    color: #a06e69;
+    font-style: italic;
+}
+
+.subtitulo-capitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+    color: #98776b;
+    margin-bottom: 30px;
+}
+
+/* FOTOGRAFÍA */
+
+.foto-tinder {
+    max-width: 320px;
+    margin: 35px auto;
+    padding: 12px 12px 18px;
+    background: #fffefa;
+    box-shadow: 0 7px 20px rgba(60, 40, 25, 0.15);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.foto-tinder:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.foto-tinder img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+}
+
+.foto-tinder p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #806b5c;
+    margin-top: 12px;
+}
+
+/* HISTORIA */
+
+.historia-texto {
+    max-width: 510px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.historia-texto p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+    color: #655448;
+    margin-bottom: 22px;
+}
+
+.historia-texto .frase-especial {
+    color: #a06e69;
+    font-style: italic;
+    text-align: center;
+    font-size: 25px;
+}
+
+/* NOTA */
+
+.nota-recuerdo {
+    max-width: 400px;
+    margin: 35px auto;
+    padding: 22px;
+    background: #f0e5d6;
+    transform: rotate(1deg);
+    text-align: left;
+}
+
+.nota-recuerdo span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #956f60;
+}
+
+.nota-recuerdo p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-top: 10px;
+    color: #665244;
+}
+
+.continuacion {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+    color: #a06e69;
+    margin: 40px 0 25px;
+}
+
+/* BOTÓN */
+
+.boton-siguiente {
+    padding: 14px 25px;
+    border: 1px solid #98766b;
+    background: transparent;
+    color: #806258;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-siguiente:hover {
+    background: #89665d;
+    color: white;
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .hoja {
+        padding: 45px 22px;
+    }
+
+    .hoja h2 {
+        font-size: 43px;
+    }
+
+    .historia-texto p {
+        font-size: 19px;
+    }
+
+    .foto-tinder {
+        max-width: 260px;
+    }
+}
+
+
+/* =================================
+   CAPÍTULO 2 - CASI UN AÑO
+================================= */
+
+#capitulo2 .hoja {
+    background:
+        linear-gradient(
+            rgba(255, 252, 246, 0.93),
+            rgba(250, 245, 235, 0.96)
+        );
+}
+
+#capitulo2 .foto-mensajes {
+    transform: rotate(2deg);
+}
+
+#capitulo2 .foto-mensajes:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+#capitulo2 .frase-especial {
+    padding: 15px 0;
+    border-top: 1px solid #e5d7c7;
+    border-bottom: 1px solid #e5d7c7;
+}
+
+#capitulo2 .nota-recuerdo {
+    background: #eee4d5;
+    transform: rotate(-1deg);
+}
+
+
+/* =================================
+   CAPÍTULO 3 - NUESTRO ENCUENTRO
+================================= */
+
+#capitulo3 .hoja {
+    background-color: #faf5eb;
+}
+
+/* FOTOGRAFÍAS DEL VIAJE */
+
+.foto-viaje {
+    max-width: 390px;
+    margin: 35px auto;
+    padding: 12px 12px 18px;
+    background: #fffefa;
+    box-shadow: 0 8px 22px rgba(60, 40, 25, 0.15);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.foto-viaje:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.foto-viaje img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.foto-viaje p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #806b5c;
+    margin-top: 12px;
+}
+
+.foto-aeropuerto {
+    transform: rotate(2deg);
+}
+
+/* ANÉCDOTA DE LOS 30 MINUTOS */
+
+.nota-aeropuerto {
+    max-width: 430px;
+    margin: 40px auto;
+    padding: 28px;
+    background: #eee3d3;
+    border-left: 3px solid #aa8271;
+    text-align: center;
+    transform: rotate(1deg);
+}
+
+.nota-aeropuerto span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #967264;
+}
+
+.nota-aeropuerto h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: #986d65;
+    margin: 12px 0;
+}
+
+.nota-aeropuerto p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #665244;
+}
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    #capitulo3 .hoja {
+        padding: 45px 22px;
+    }
+
+    .foto-viaje {
+        max-width: 290px;
+    }
+
+    .nota-aeropuerto {
+        padding: 20px;
+    }
+
+    .nota-aeropuerto h3 {
+        font-size: 42px;
+    }
+}
+
+
+/* =================================
+   CAPÍTULO 4 - RECUERDOS EN IQUITOS
+================================= */
+
+#capitulo4 .hoja-iquitos {
+    max-width: 900px;
+    background:
+        radial-gradient(circle at 10% 10%, #fffdf7, transparent 45%),
+        #faf5eb;
+}
+
+/* INTRODUCCIÓN */
+
+.introduccion-iquitos {
+    max-width: 600px;
+    margin: 35px auto 45px;
+}
+
+.introduccion-iquitos p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #655448;
+    margin-bottom: 20px;
+}
+
+.introduccion-iquitos .frase-especial {
+    color: #a06e69;
+    font-style: italic;
+    font-size: 25px;
+}
+
+/* GALERÍA POLAROID */
+
+.galeria-polaroid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 35px;
+    align-items: center;
+    max-width: 680px;
+    margin: 40px auto 55px;
+    padding: 15px;
+}
+
+.polaroid {
+    background: #fffefa;
+    padding: 12px 12px 20px;
+    box-shadow: 0 8px 22px rgba(60, 40, 25, 0.17);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.polaroid p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #806b5c;
+    line-height: 1.3;
+    margin-top: 14px;
+}
+
+/* INCLINACIONES DE LAS FOTOGRAFÍAS */
+
+.polaroid-1 {
+    transform: rotate(-4deg);
+}
+
+.polaroid-2 {
+    transform: rotate(3deg);
+}
+
+.polaroid-3 {
+    transform: rotate(2deg);
+}
+
+.polaroid-4 {
+    transform: rotate(-3deg);
+}
+
+.polaroid-5 {
+    transform: rotate(4deg);
+}
+
+.polaroid-6 {
+    transform: rotate(-2deg);
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 14px 30px rgba(60, 40, 25, 0.23);
+    z-index: 2;
+}
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .galeria-polaroid {
+        grid-template-columns: 1fr;
+        max-width: 310px;
+        gap: 35px;
+    }
+
+    .polaroid {
+        max-width: 280px;
+        margin: auto;
+    }
+
+    .introduccion-iquitos p {
+        font-size: 19px;
+    }
+
+    .introduccion-iquitos .frase-especial {
+        font-size: 22px;
+    }
+}
+
+
+/* CAPÍTULO 5 - RECUERDOS EN LIMA */
+
+#capitulo5 .hoja-lima {
+    max-width: 900px;
+    background:
+        radial-gradient(circle at 90% 10%, #fffdf7, transparent 45%),
+        #faf5eb;
+}
+
+.introduccion-lima {
+    max-width: 600px;
+    margin: 35px auto 45px;
+}
+
+.introduccion-lima p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #655448;
+    margin-bottom: 20px;
+}
+
+.introduccion-lima .frase-especial {
+    color: #a06e69;
+    font-style: italic;
+    font-size: 25px;
+}
+
+#capitulo5 .galeria-polaroid {
+    margin-top: 40px;
+}
+
+#capitulo5 .polaroid-1 { transform: rotate(3deg); }
+#capitulo5 .polaroid-2 { transform: rotate(-4deg); }
+#capitulo5 .polaroid-3 { transform: rotate(-2deg); }
+#capitulo5 .polaroid-4 { transform: rotate(4deg); }
+
+@media (max-width: 600px) {
+    .introduccion-lima p {
+        font-size: 19px;
+    }
+
+    .introduccion-lima .frase-especial {
+        font-size: 22px;
+    }
+}
+
+
+/* =========================================
+   CAPÍTULO 6 - LA CARTA SECRETA
+========================================= */
+
+#capitulo6 .hoja-final {
+    max-width: 850px;
+    background:
+        radial-gradient(circle at 10% 5%, #fffdf8, transparent 45%),
+        #faf5eb;
+    overflow: hidden;
+}
+
+/* INTRODUCCIÓN */
+
+.introduccion-final {
+    max-width: 620px;
+    margin: 35px auto 45px;
+}
+
+.introduccion-final p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+    color: #655448;
+    margin-bottom: 22px;
+}
+
+.introduccion-final .frase-especial {
+    color: #a06e69;
+    font-size: 25px;
+    font-style: italic;
+}
+
+/* SOBRE */
+
+.contenedor-sobre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 65px auto 70px;
+}
+
+.sobre {
+    position: relative;
+    width: 230px;
+    height: 155px;
+    background: #d9b9a7;
+    border-radius: 4px;
+    box-shadow: 0 12px 25px rgba(75, 49, 38, 0.18);
+}
+
+.sobre-cuerpo {
+    position: absolute;
+    inset: 0;
+    background: #e8cfc0;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+    border-radius: 4px;
+}
+
+.sobre-tapa {
+    position: absolute;
+    inset: 0;
+    background: #c99f91;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    z-index: 3;
+}
+
+.sobre-corazon {
+    position: absolute;
+    z-index: 4;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff8ef;
+    font-size: 38px;
+}
+
+.texto-sobre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+    color: #80675b;
+    margin-top: 28px;
+}
+
+.boton-sobre {
+    margin-top: 20px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #a87370;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-sobre:hover {
+    background: #895c5a;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(100, 55, 50, 0.2);
+}
+
+/* CARTA SECRETA */
+
+.carta-secreta {
+    display: none;
+    max-width: 650px;
+    margin: 0 auto 55px;
+    animation: aparecerCarta 1s ease;
+}
+
+.carta-secreta.visible {
+    display: block;
+}
+
+.papel-carta {
+    position: relative;
+    padding: 55px 50px;
+    background:
+        radial-gradient(circle at 90% 10%, #fffdf5, transparent 45%),
+        #fffaf0;
+    border: 1px solid #e8dcca;
+    box-shadow: 0 12px 30px rgba(75, 49, 38, 0.12);
+    text-align: left;
+}
+
+.papel-carta::before {
+    content: "♡";
+    display: block;
+    text-align: center;
+    color: #b98580;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.saludo-carta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px !important;
+    color: #a06e69 !important;
+    font-style: italic;
+}
+
+.papel-carta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.85;
+    color: #655448;
+    margin-bottom: 20px;
+}
+
+.papel-carta .despedida-carta {
+    text-align: right;
+    color: #a06e69;
+    font-style: italic;
+    font-size: 24px;
+    margin-top: 35px;
+}
+
+/* PREGUNTA FINAL */
+
+.pregunta-final {
+    display: none;
+    max-width: 650px;
+    margin: 50px auto 20px;
+    text-align: center;
+    animation: aparecerCarta 1s ease;
+}
+
+.pregunta-final.visible {
+    display: block;
+}
+
+.texto-pequeno-final {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #a06e69;
+    margin-bottom: 20px;
+}
+
+.corazon-final {
+    color: #b77c7b;
+    font-size: 55px;
+    margin: 20px 0;
+    animation: latido 1.5s infinite;
+}
+
+.pregunta-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #655047;
+    margin: 20px auto 35px;
+}
+
+.opciones-finales {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.boton-si,
+.boton-pensar {
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-si {
+    border: none;
+    background: #a87370;
+    color: white;
+}
+
+.boton-si:hover {
+    background: #895c5a;
+    transform: translateY(-3px);
+}
+
+.boton-pensar {
+    border: 1px solid #c9a99a;
+    background: transparent;
+    color: #80675b;
+}
+
+.boton-pensar:hover {
+    background: #f1e5d9;
+}
+
+/* MENSAJES DE RESPUESTA */
+
+.mensaje-pensar {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #a06e69;
+    line-height: 1.7;
+    margin: 25px auto;
+}
+
+.mensaje-pensar.visible {
+    display: block;
+    animation: aparecerCarta 0.8s ease;
+}
+
+.respuesta-final {
+    display: none;
+    margin: 45px auto 20px;
+    padding: 30px 20px;
+    animation: aparecerCarta 1s ease;
+}
+
+.respuesta-final.visible {
+    display: block;
+}
+
+.respuesta-final h2 {
+    font-size: 36px;
+    color: #a06e69;
+}
+
+.respuesta-final p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #655448;
+}
+
+.respuesta-final .firma-final {
+    font-style: italic;
+    color: #a06e69;
+    margin-top: 25px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    #capitulo6 .hoja-final {
+        padding: 40px 22px;
+    }
+
+    .introduccion-final p {
+        font-size: 19px;
+    }
+
+    .introduccion-final .frase-especial {
+        font-size: 22px;
+    }
+
+    .papel-carta {
+        padding: 35px 25px;
+    }
+
+    .papel-carta p {
+        font-size: 18px;
+    }
+
+    .pregunta-final h2 {
+        font-size: 34px;
+    }
+
+    .respuesta-final h2 {
+        font-size: 30px;
+    }
+
+    .opciones-finales {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .boton-si,
+    .boton-pensar {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+
+/* BOTÓN NO */
+
+.boton-no {
+    padding: 14px 27px;
+    border-radius: 30px;
+    border: 1px solid #c9a99a;
+    background: #f5e9df;
+    color: #80675b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-no:hover {
+    background: #ead7ca;
+    transform: translateY(-3px);
+}
+
+/* MENSAJE DIVERTIDO */
+
+.mensaje-no {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #a06e69;
+    font-style: italic;
+    margin: 25px auto;
+}
+
+.mensaje-no.visible {
+    display: block;
+    animation: aparecerCarta 0.8s ease;
+}
