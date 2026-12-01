@@ -1095,3 +1095,155 @@ h1 span {
     display: block;
     animation: aparecerCarta 0.8s ease;
 }
+
+/* =========================================
+   REPRODUCTOR MUSICAL VINTAGE
+========================================= */
+
+.reproductor-musica {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 14px 10px 10px;
+
+    background: rgba(255, 252, 246, 0.96);
+    border: 1px solid #e5d7c5;
+    border-radius: 50px;
+
+    box-shadow: 0 5px 20px rgba(65, 43, 32, 0.16);
+
+    backdrop-filter: blur(8px);
+}
+
+/* Disco de vinilo */
+
+.vinilo {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #292323 0px,
+            #292323 2px,
+            #393131 3px,
+            #292323 4px
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Centro del disco */
+
+.centro-vinilo {
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+    background: #8f5557;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.centro-vinilo span {
+    color: #fff4e8;
+    font-size: 12px;
+}
+
+/* Animación del disco */
+
+.vinilo.girando {
+    animation: girarVinilo 3s linear infinite;
+}
+
+@keyframes girarVinilo {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Información */
+
+.informacion-musica {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.titulo-musica {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #74544a;
+}
+
+.artista-musica {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: #a17d6d;
+}
+
+/* Botón */
+
+.boton-musica {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #8f6260;
+    color: white;
+
+    cursor: pointer;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.boton-musica:hover {
+    background: #704a49;
+    transform: scale(1.08);
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+    .reproductor-musica {
+        bottom: 14px;
+        right: 12px;
+        padding: 8px 11px 8px 8px;
+        gap: 9px;
+    }
+
+    .vinilo {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .titulo-musica {
+        font-size: 14px;
+    }
+
+    .artista-musica {
+        font-size: 12px;
+    }
+}
