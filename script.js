@@ -202,3 +202,101 @@ botonRespuestaNo.addEventListener("click", () => {
     });
 
 });
+
+/* Limpiar mensajes anteriores */
+function limpiarMensajesRespuesta() {
+    mensajePensar.classList.remove("visible");
+    mensajeNo.classList.remove("visible");
+}
+
+/* Respuesta: Sí */
+botonRespuestaSi.addEventListener("click", () => {
+    limpiarMensajesRespuesta();
+
+    respuestaFinal.classList.add("visible");
+
+    botonRespuestaSi.style.display = "none";
+    botonRespuestaPensar.style.display = "none";
+    botonRespuestaNo.style.display = "none";
+
+    respuestaFinal.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+/* Respuesta: Déjame pensarlo */
+botonRespuestaPensar.addEventListener("click", () => {
+    limpiarMensajesRespuesta();
+
+    mensajePensar.classList.add("visible");
+
+    mensajePensar.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+/* Respuesta: No */
+botonRespuestaNo.addEventListener("click", () => {
+    limpiarMensajesRespuesta();
+
+    mensajeNo.classList.add("visible");
+
+    mensajeNo.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+/* =========================================
+   REPRODUCTOR DE MÚSICA
+========================================= */
+
+const reproductorAudio = document.getElementById("musicaFondo");
+const botonMusica = document.getElementById("controlMusica");
+const vinilo = document.getElementById("vinilo");
+
+reproductorAudio.volume = 0.35;
+
+// Iniciar música al comenzar la historia
+botonComenzar.addEventListener("click", async () => {
+    try {
+        await reproductorAudio.play();
+        actualizarReproductor(true);
+    } catch (error) {
+        console.log("No se pudo iniciar la música:", error);
+    }
+});
+
+// Control para pausar y reproducir
+botonMusica.addEventListener("click", async () => {
+    if (reproductorAudio.paused) {
+        try {
+            await reproductorAudio.play();
+            actualizarReproductor(true);
+        } catch (error) {
+            console.log("No se pudo reproducir:", error);
+        }
+    } else {
+        reproductorAudio.pause();
+        actualizarReproductor(false);
+    }
+});
+
+// Actualizar apariencia
+function actualizarReproductor(reproduciendo) {
+    if (reproduciendo) {
+        vinilo.classList.add("girando");
+        botonMusica.textContent = "Ⅱ";
+        botonMusica.setAttribute("aria-label", "Pausar música");
+    } else {
+        vinilo.classList.remove("girando");
+        botonMusica.textContent = "▶";
+        botonMusica.setAttribute("aria-label", "Reproducir música");
+    }
+}
+
+// Mantener sincronizado el reproductor
+reproductorAudio.addEventListener("play", () => actualizarReproductor(true));
+reproductorAudio.addEventListener("pause", () => actualizarReproductor(false));
